@@ -1,72 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - TokenStack</title>
-    <!-- Bootstrap CSS CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — TokenStack</title>
+<meta name="description" content="Privacy Policy for TokenStack v1.3.0 — the cookie, local storage and session storage manager for Chrome. 100% local: your data never leaves your device.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #eef1f2; color: #14201c; line-height: 1.65; font-size: 16px;
+  }
+  a { color: #14743a; }
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(238, 241, 242, .92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid #d8dee2;
+  }
+  .topbar-inner { max-width: 960px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 12px; }
+  .topbar img { width: 34px; height: 34px; border-radius: 9px; display: block; }
+  .brand { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+  .verpill { font-size: 11px; font-weight: 700; color: #14532d; background: #dcfce7; border: 1px solid #86efac; border-radius: 999px; padding: 3px 10px; }
+  .topnav { margin-left: auto; display: flex; gap: 18px; font-size: 13.5px; font-weight: 600; }
+  .topnav a { color: #374151; text-decoration: none; }
+  .topnav a:hover { color: #14743a; }
+  @media (max-width: 640px) { .topnav { display: none; } }
+
+  .hero { background: linear-gradient(120deg, #115e59, #10b981); color: #fff; }
+  .hero-inner { max-width: 960px; margin: 0 auto; padding: 56px 20px 64px; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .24em; color: #6ee7b7; text-transform: uppercase; }
+  .hero h1 { font-size: 42px; line-height: 1.1; letter-spacing: -.02em; font-weight: 800; margin-top: 14px; max-width: 640px; }
+  .hero p { font-size: 18px; color: #d1fae5; margin-top: 16px; max-width: 620px; }
+  .hero-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+  .hero-meta span { font-size: 12.5px; font-weight: 600; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 6px 14px; color: #ecfdf5; }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 10px; }
+  .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: -34px; position: relative; }
+  @media (max-width: 720px) { .summary { grid-template-columns: 1fr; } }
+  .sum-card { background: #ffffff; border: 1px solid #d8dee2; border-radius: 18px; padding: 20px; }
+  .sum-card .sic { width: 40px; height: 40px; border-radius: 12px; background: #dcfce7; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+  .sum-card .sic svg { width: 22px; height: 22px; }
+  .sum-card h3 { font-size: 15px; margin-bottom: 6px; }
+  .sum-card p { font-size: 13.5px; color: #526074; line-height: 1.55; }
+
+  .card { background: #ffffff; border: 1px solid #d8dee2; border-radius: 20px; padding: 30px 32px; margin-top: 18px; }
+  @media (max-width: 640px) { .card { padding: 24px 20px; } .hero h1 { font-size: 32px; } }
+  .card h2 { font-size: 20px; letter-spacing: -.01em; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+  .card h2 .num { font-size: 11px; font-weight: 800; color: #14532d; background: #dcfce7; border: 1px solid #86efac; border-radius: 8px; padding: 3px 8px; flex: none; }
+  .card p { color: #374151; margin-bottom: 12px; }
+  .card ul { margin: 0 0 6px 20px; color: #374151; }
+  .card li { margin-bottom: 8px; }
+  .card li b { color: #14201c; }
+  .purpose { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 14px; padding: 16px 18px; color: #14532d; font-weight: 500; }
+
+  .perm-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .perm-table th { text-align: left; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #526074; padding: 10px 12px; border-bottom: 2px solid #d8dee2; }
+  .perm-table td { padding: 12px; border-bottom: 1px solid #e3e8eb; vertical-align: top; color: #374151; }
+  .perm-table tr:last-child td { border-bottom: none; }
+  .perm-table .pname { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 13px; font-weight: 600; color: #14532d; white-space: nowrap; }
+  @media (max-width: 640px) { .perm-table .pname { white-space: normal; } }
+
+  .hist-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .hist-table th { text-align: left; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #526074; padding: 10px 12px; border-bottom: 2px solid #d8dee2; }
+  .hist-table td { padding: 12px; border-bottom: 1px solid #e3e8eb; vertical-align: top; color: #374151; }
+  .hist-table tr:last-child td { border-bottom: none; }
+  .hist-table .v { font-weight: 700; color: #14201c; white-space: nowrap; }
+
+  footer { max-width: 960px; margin: 0 auto; padding: 28px 20px 44px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; color: #526074; font-size: 13px; }
+  footer img { width: 26px; height: 26px; border-radius: 7px; display: block; }
+  footer .right { margin-left: auto; }
+</style>
 </head>
-<body class="bg-light text-dark">
-    <div class="container py-5">
-        <div class="row justify-content-center">
-            <div class="col-md-10 col-lg-8 bg-white p-4 p-md-5 rounded shadow-sm">
-                <div class="text-center mb-5">
-                    <h1 class="display-5 fw-bold text-primary">Privacy Policy</h1>
-                    <p class="lead text-muted">TokenStack Browser Extension</p>
-                </div>
+<body>
 
-                <p class="text-muted border-bottom pb-3"><strong>Effective Date:</strong> December 11, 2026</p>
+<header class="topbar">
+  <div class="topbar-inner">
+    <img src="assets/logo.png" alt="TokenStack logo">
+    <span class="brand">TokenStack</span>
+    <span class="verpill">v1.3.0</span>
+    <nav class="topnav">
+      <a href="#overview">Overview</a>
+      <a href="#permissions">Permissions</a>
+      <a href="#data">Your Data</a>
+      <a href="#versions">Versions</a>
+    </nav>
+  </div>
+</header>
 
-                <div class="mt-4">
-                    <h3 class="h4 text-secondary">1. Introduction</h3>
-                    <p>Welcome to TokenStack (previously published as DataHeist). We respect your privacy and are committed to protecting it. This Privacy Policy explains our practices regarding your data when you use the TokenStack browser extension.</p>
-                </div>
-
-                <div class="mt-4">
-                    <h3 class="h4 text-secondary">2. Data Collection and Usage</h3>
-                    <p><strong>TokenStack is a local utility.</strong> It operates entirely on your local device. When you open the extension on a website, it accesses that site's cookies and local storage — including cookies scoped to the site's parent domain and sibling API subdomains — strictly to display and manage them at your request, in order to provide its core functionality (inspecting, editing, importing, and exporting browser storage).</p>
-                    <ul class="list-group list-group-flush mb-3">
-                        <li class="list-group-item bg-transparent px-0"><strong>No Data Collection:</strong> We do not collect, transmit, store, or sell any personal data, browsing history, or website content to any external servers.</li>
-                        <li class="list-group-item bg-transparent px-0"><strong>Local Processing:</strong> All data read by the extension remains strictly on your local machine unless you explicitly choose to export it to a file on your device.</li>
-                        <li class="list-group-item bg-transparent px-0"><strong>Your Control:</strong> You can view, edit, copy, delete, export, or import any entry shown by the extension. Uninstalling the extension removes its locally stored settings.</li>
-                    </ul>
-                </div>
-
-                <div class="mt-4">
-                    <h3 class="h4 text-secondary">3. Permissions Explained</h3>
-                    <p>We only request the minimum permissions required for the extension to function:</p>
-                    <ul class="list-group list-group-flush mb-3">
-                        <li class="list-group-item bg-transparent px-0"><strong>Cookies:</strong> To read, create, modify, and delete cookies for the website you are currently viewing, including their domain, path, expiry, HttpOnly/Secure flags, SameSite, and partition attributes.</li>
-                        <li class="list-group-item bg-transparent px-0"><strong>Storage:</strong> To save your extension preferences (such as theme and confirmation settings) locally on your device.</li>
-                        <li class="list-group-item bg-transparent px-0"><strong>ActiveTab:</strong> To identify the website in the current tab — the only site the extension interacts with, and only when you explicitly click the extension icon.</li>
-                        <li class="list-group-item bg-transparent px-0"><strong>Scripting:</strong> To run the extension's content script in the active tab so it can read and modify that page's local storage, which the cookies API cannot access.</li>
-                        <li class="list-group-item bg-transparent px-0"><strong>Host Permissions:</strong> The extension must be able to work on any website you choose to inspect, so it requests access to all URLs. This access is only exercised for the active tab when you open the popup — TokenStack does not read or collect storage from any other site.</li>
-                    </ul>
-                </div>
-
-                <div class="mt-4">
-                    <h3 class="h4 text-secondary">4. Third-Party Services</h3>
-                    <p>TokenStack does not use any third-party analytics, advertising, tracking scripts, or remote code, and it never sells or transfers user data to third parties. The only external network request the extension makes is loading the Google Fonts stylesheet used by its interface; as with any web font, your browser sends its IP address and user agent to Google Fonts. No cookie or local storage data is ever included in that request. Your data is yours alone.</p>
-                </div>
-
-                <div class="mt-4">
-                    <h3 class="h4 text-secondary">5. Changes to This Policy</h3>
-                    <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page and in updated versions of the extension on the Chrome Web Store.</p>
-                </div>
-
-                <div class="mt-4">
-                    <h3 class="h4 text-secondary">6. Contact</h3>
-                    <p>If you have any questions or concerns about this Privacy Policy, please reach out via the support tab on the Chrome Web Store listing, or on <a href="https://www.linkedin.com/in/abdul-ahadit">LinkedIn</a>.</p>
-                </div>
-
-                <hr class="my-5 border-secondary opacity-25">
-
-                <div class="text-center text-muted small">
-                    <p>&copy; 2026 TokenStack. All rights reserved.</p>
-                </div>
-            </div>
-        </div>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Privacy Policy</div>
+    <h1>Your storage never leaves your device.</h1>
+    <p>TokenStack manages the cookies and web storage of the site you are visiting — entirely on your device. No analytics, no tracking, no account.</p>
+    <div class="hero-meta">
+      <span>Effective December 11, 2026</span>
+      <span>Applies to TokenStack v1.3.0</span>
+      <span>Chrome extension</span>
     </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="summary">
+    <div class="sum-card">
+      <span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="#14743a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+      <h3>100% local</h3>
+      <p>All processing happens in your browser. No servers receive your cookies or storage data.</p>
+    </div>
+    <div class="sum-card">
+      <span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="#14743a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span>
+      <h3>No collection</h3>
+      <p>We do not collect, transmit, store on our servers, or sell any personal data or browsing content.</p>
+    </div>
+    <div class="sum-card">
+      <span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="#14743a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2.5-4 6.5-4 9 0-2.5 4-6.5 4-9 0Z"/><circle cx="12" cy="12" r="2.4"/></svg></span>
+      <h3>You stay in control</h3>
+      <p>View, edit, clone, export or delete entries yourself. Uninstalling removes the extension’s settings.</p>
+    </div>
+  </div>
+
+  <section class="card" id="overview">
+    <h2><span class="num">01</span> Overview</h2>
+    <p>Welcome to TokenStack (previously published as DataHeist). TokenStack is a browser extension for developers, testers, and power users to inspect, manage, edit, clone, import, and export browser storage data for the active website. This policy explains what the extension does with data, what it never does, and which permissions it needs — for every version from the current release back.</p>
+    <p class="purpose">Single purpose: TokenStack allows users to inspect, manage, edit, clone, import, and export their browser Cookies, Local Storage, and Session Storage data for the active website they are visiting.</p>
+  </section>
+
+  <section class="card" id="permissions">
+    <h2><span class="num">02</span> Permissions Explained</h2>
+    <p>TokenStack requests only the permissions needed for its single purpose:</p>
+    <table class="perm-table">
+      <tr><th>Permission</th><th>Why it is needed</th></tr>
+      <tr>
+        <td class="pname">cookies</td>
+        <td>Required to read, create, modify, and delete cookies for the website the user is currently viewing so they can manage their session state directly from the extension popup — including domain-, path-, expiry-, HttpOnly/Secure-, SameSite- and partition-scoped attributes.</td>
+      </tr>
+      <tr>
+        <td class="pname">storage</td>
+        <td>Required to save the user’s extension preferences (such as theme selection and the delete-confirmation setting) locally on their device via <i>chrome.storage.local</i>.</td>
+      </tr>
+      <tr>
+        <td class="pname">activeTab</td>
+        <td>Required to identify the URL of the current tab the user is viewing, ensuring that the extension only interacts with the storage and cookies of the active website when the user explicitly clicks the extension icon.</td>
+      </tr>
+      <tr>
+        <td class="pname">scripting</td>
+        <td>Required to execute scripts in the context of the active tab in order to access, read, and modify the Local Storage and Session Storage data of that specific webpage, which the cookies API cannot access.</td>
+      </tr>
+      <tr>
+        <td class="pname">host permissions<br>(all URLs)</td>
+        <td>Required to allow the extension to manage cookies, local storage, and session storage across any website the user visits and actively invokes the extension on. This access is only exercised for the active tab when the popup is opened — TokenStack does not read or collect storage from any other site.</td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="card" id="data">
+    <h2><span class="num">03</span> Data Collection &amp; Usage</h2>
+    <p><b>TokenStack is a local utility.</b> When you open the extension on a website, it accesses that site’s cookies (including those scoped to the parent domain and sibling API subdomains), local storage, and session storage — strictly to display and manage them at your request.</p>
+    <ul>
+      <li><b>No data collection:</b> we do not collect, transmit, store on external servers, or sell any personal data, browsing history, or website content.</li>
+      <li><b>Local processing only:</b> everything read by the extension remains on your device unless you explicitly export it to a JSON file on your device.</li>
+      <li><b>Settings stay local:</b> your preferences (theme, delete confirmations) are stored only in the extension’s local storage on your device.</li>
+      <li><b>Your control:</b> you can view, edit, clone, copy, delete, export, or import any entry shown. Deleting the extension removes its locally stored settings.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">04</span> Third-Party Services</h2>
+    <p>TokenStack does not use third-party analytics, advertising, tracking scripts, or remote code, and it never sells or transfers user data to third parties. The only external network request the extension makes is loading the Google Fonts stylesheet used by its interface; as with any web font, your browser sends its IP address and user agent to Google Fonts with that request. No cookie or storage data is ever included in it.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">05</span> Retention &amp; Deletion</h2>
+    <p>Because TokenStack stores nothing on external servers, there is no account data to retain or delete server-side. Site data (cookies and web storage) is owned and managed by the websites themselves; entries you delete through TokenStack are removed from the site exactly as if you cleared them in the browser. Uninstalling TokenStack removes the extension and its locally stored settings.</p>
+  </section>
+
+  <section class="card" id="versions">
+    <h2><span class="num">06</span> Changes &amp; Version History</h2>
+    <p>We may update this Privacy Policy from time to time. Changes are reflected on this page, and the version below always matches the latest published extension release.</p>
+    <table class="hist-table">
+      <tr><th>Version</th><th>Effective</th><th>What changed</th></tr>
+      <tr>
+        <td class="v">v1.3.0</td><td>December 11, 2026</td>
+        <td>Rebranded from DataHeist to TokenStack. Added Session Storage support (including one-click cloning) to the existing Cookies and Local Storage management, a redesigned settings sheet, and updated permission explanations to cover session storage. Data practices unchanged: still 100% local, no collection or transmission.</td>
+      </tr>
+      <tr>
+        <td class="v">v1.2.x</td><td>Earlier releases</td>
+        <td>Published as DataHeist. Cookies and Local Storage management with JSON import/export; same local-only data practices.</td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">07</span> Contact</h2>
+    <p>If you have questions or concerns about this Privacy Policy, reach out via the support tab on the Chrome Web Store listing, or on <a href="https://www.linkedin.com/in/abdul-ahadit">LinkedIn</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <img src="assets/logo.png" alt="TokenStack logo">
+  <span>© 2026 TokenStack. All rights reserved.</span>
+  <span class="right">Privacy Policy · TokenStack v1.3.0 · Last updated December 11, 2026</span>
+</footer>
+
 </body>
 </html>
